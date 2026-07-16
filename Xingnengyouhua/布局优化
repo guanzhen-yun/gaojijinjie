@@ -1,0 +1,32 @@
+include标签共享布局
+
+ViewStub标签实现延迟加载   ViewStub时一种不可视并且大小为0的视图，它可以延迟到运行时才填充(inflate)布局资源
+    当ViewStub设置为可见或者inflate之后，就会填充布局资源 之后这个ViewStub就会被填充的视图所代替
+    inflatedId 是被填充的View的ID
+
+merge标签减少布局层次
+    当一个独立的布局文件最外层是FrameLayout,且这个布局不需要设置背景或者padding等属性
+    当前布局作为另外一个布局的子布局，使用<include>标签引入时
+
+
+尽量使用CompoundDrawable  在LinearLayout布局中，如果存在相邻的ImageView和TextView   可以使用compound drawable 合二为一为一个TextView
+
+使用Lint   除了可以对Java代码进行静态检查外，也可以用来为检查应用的布局是否存在可优化的地方
+
+       AndroidLintUseCompoundDrawables 尽量使用CompoundDrawable
+
+       MergeRootFrame merge标签减少布局层次
+
+       TooManyViews  单个布局中存在太多的View 最多只能是80个
+
+       TooDeepLayout 避免过深的布局嵌套 最多层级是10
+
+       UselessParent  这个布局中只有一个子View,也就是子View不存在兄弟View; 这个布局不是一个ScrollView或者根布局; 这个布局没有设置背景background
+
+       NestedWeights  layout_weight属性会使得控件被测量两次  当一个LinearLayout拥有非0dp值的layout_weight属性,这时如果将它嵌套在另一个拥有非0dp的layout_weight的LinearLayout,那么这时测量的次数将呈指数级别增加
+
+       UselessLeaf 一个布局如果即没有子View也没有设置背景 那么它将是不可见的，通常可以移除它
+
+       InefficientWeight LinearLayout只有一个子View定义了layout_weight 更高性能的做法是配合使用0dp的layout_height 或 layout_width  这样这个子View就不需要测量它自身对应的大小
+
+

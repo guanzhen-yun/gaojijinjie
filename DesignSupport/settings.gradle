@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+//        jcenter() //不再更新了
+        flatDir {
+            dirs '../app/libs'
+        }
+    }
+}
+rootProject.name = "DesignSupport"
+include ':app'
+include ':mylibrary'

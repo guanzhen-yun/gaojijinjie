@@ -1,0 +1,39 @@
+APK文件结构:
+   AndroidManifest.xml
+   assets 支持任意深度的子目录，同时该目录下面的文件不会生成资源ID
+   classes.dex
+   lib
+   res 这个目录下面的资源都会出现在资源清单文件R.java的索引中
+   resources.arsc 资源索引表 用来描述具有ID值的资源的配置信息
+   META-INF 存放的是签名相关的信息，验证APK包的完整性以及保证系统的安全
+       MANIFEST.MF 存放APK包中每个文件的名字及每个文件的SHA1哈希值
+       CERT.SF 通常每个APP会有一个特定的名字 保存的是MANIFEST.MF的哈希值以及MANIFEST.MF文件中每一个哈希项的哈希值
+       CERT.RSA 保存了APK包的签名和证书的公钥信息
+
+   优化图片资源占用的空间
+      JPEG 有损压缩 RGB三个通道
+      PNG 无损压缩  ARGB四个通道
+      GIF 支持多帧动画
+      WebP 既保证图片质量 又限制图片大小  支持有损和无损压缩 支持完整的透明通道 支持多帧动画
+
+          无损压缩ImageOptim  优化PNG压缩参数 移除冗余元数据以及非必需的颜色配置文件
+          有损压缩ImageAlpha 图片大小得到极大的减低 图片质量会受到一定程度的影响
+          有损压缩 TinyPNG
+          HPEGMini  MozJPEG
+          PNG/JPEG转换为WebP   智图  iSparta
+          尽量使用NinePatch格式的PNG图
+
+   使用Lint删除无用资源
+
+   利用Android Gradle配置
+      minifyEnable   标识是否开启Proguard混淆
+      shrinkResources 标识是否去除无用的resource文件
+      resConfigs  DPI  国际化文件  防止AAPT(Android Asset Packaging Tool)打包不需要的资源
+      ndk.abiFilters
+
+
+   重构和优化代码  <<重构-改善既有代码的设计>>
+
+   资源混淆  AndResGuard
+
+   插件化

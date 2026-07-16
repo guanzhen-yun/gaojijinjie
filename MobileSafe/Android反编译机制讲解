@@ -1,0 +1,27 @@
+资源文件的反编译
+    ApkTool可以反编译resources.arsc 9.png  XML等文件
+           可以将经过修改的反编译文件重新打包成APK文件
+
+    https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/osx/apktool   -- 存储为apktool文件
+    https://bitbucket.org/iBotPeaches/apktool/downloads    下载最新的apktool.jar
+    将这两个文件移动到/usr/local/bin目录中
+    通过命令chmod+x 给这两个文件增加可执行权限     chmod+x apktool.jar
+
+    java -jar apktool.jar
+
+    进入到test.apk文件目录  执行命令 apktool d test.apk     生成明文格式的图片资源，布局文件资源，动画资源以及APK代码的smali文件
+
+    apktool b test重新打包成APK
+
+Java代码的反编译
+     dex2jar  https://github.com/pxb1988/dex2jar
+
+     In the root directory run: ./gradlew distZip   jdk调成jdk1.8.0
+     cd dex-tools/build/distributions
+     Unzip the file dex-tools-2.1-SNAPSHOT.zip (file size should be ~5 MB)
+     Run d2j-dex2jar.sh from the unzipped directory
+
+     sh d2j-dex2jar.sh -f /Users/guanzhen/Desktop/test.apk
+
+     将test.apk文件解压后，将其中的classes.dex文件拷贝到dex2jar根目录中   ./d2j-dex2jar.sh classes.dex
+     JD-GUI  http://jd.benow.ca/    jd-gui-1.6.6.jar

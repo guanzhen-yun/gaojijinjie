@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="__leak_canary_max_stored_leaks">20</integer>
+    <integer name="__leak_canary_watch_delay_millis">1500</integer>
+</resources>

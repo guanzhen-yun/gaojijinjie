@@ -1,0 +1,18 @@
+Thread
+    HandlerThread  集成了Looper和MessageQueue的线程   线程安全
+        AsyncQueryHandler 用在ContentProvider 执行异步的CRUD
+        IntentService  通过HandlerThread实现后台任务处理的
+
+    Executor(Framework)  newFixedThreadPool  newCachedThreadPool newSingleThreadPool
+        AsyncTask  execute(串行)   executeOnExecutor(可并行)  core_pool_size = cpuCount + 1  maxSize = cpuCount * 2 + 1
+           Loader  AsyncTaskLoader  CursorLoader  LoaderManager
+
+
+    核心线程会一直存在于线程池中，即使当前没有任务需要处理   当线程数小于核心线程数时，即使当前有空闲的线程，线程池也会优先创建新的线程来处理任务
+    当线程数大于核心线程数，且任务队列已经满了，这时线程池就会创建新的线程，直到线程数量达到最大线程数为止
+    当核心线程全部在忙，新任务会进入任务队列
+
+    被拒绝的任务数量 = 任务总数量 - (maximumPoolSize + workQueue.size)
+
+
+

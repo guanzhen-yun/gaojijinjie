@@ -1,0 +1,40 @@
+垃圾回收  标记清除算法  标记压缩算法  复制算法  引用计数算法
+内存泄露  内存不能及时释放  会导致OOM
+软引用  内存不足的时候会被释放
+弱引用 在虚拟机进行垃圾回收时，无论内存是否充足，这类对象都会被回收
+引用队列  保存这些已经被回收的Reference
+
+LeakCanary集成  no-op版本只包含LeakCanary和RefWatcher这两个类的空实现
+
+ActivityRefWatcher 监控Activity.onDestroy()
+
+LeakCanary的原理
+
+RefWatcher.watch 会为被监控的对象创建一个KeyedWeakReference弱引用对象  增加了键值对信息
+在后台线程AndroidWatchExecutor中 检查KeyedWeakReference弱引用是否已经被清除 如果还存在，则触发一次垃圾回收 垃圾回收后，如果弱引用对象依然存在，说明发生了内存泄露 这时LeakCanary会将Heap内存导出到.hprof文件中，这个文件存放在APP文件目录中
+如果被回收了 就会被放入queue中
+
+ensureGone
+removeWeaklyReachableReferences();
+if (gone(reference) || debuggerControl.isDebuggerAttached()) {
+   return;
+}
+gcTrigger.runGc();
+removeWeaklyReachableReferences();
+
+接着在一个独立的进程中启动HeapAnalyzerService服务 这时HeapAnalyzer会使用开源库HAHA 解析上面的Heap dump信息
+基于唯一的reference key  HeapAnalyzer可以在heap dump中找到对应的KeyedWeakReference 并定位到发生内存泄露的对象引用  HeapAnalyzer会计算到GC Roots的最短强引用路径，并判断是否存在泄露 并构建出导致泄露的对象引用链
+
+内存泄露检测的结果会传递给位于APP主进程中的DisplayLeakService服务，由这个服务来发出泄露的通知栏消息
+
+LeakCanary的定制
+    RefWatcher的自定义
+    通知页面样式的自定义  __leak_canary_icon.png  图标自定义  drawable下      __leak_canary_display_activity_label 标签自定义 在string下
+    内存泄露堆栈信息保存个数的自定义   __leak_canary_max_stored_leaks 在integer下  最多保存HeapDump文件和泄露的堆栈信息(Leak Trace)的个数
+    Watcher的延时  __leak_canary_watch_delay_millis 修改弱引用对象被认为出现内存泄露的延时时间 默认是5秒
+    自定义内存泄露堆栈信息和heap.dump的处理方式   继承DisplayLeakService   重写afterDefaultHandling方法   注册DisplayLeakService
+    忽略特定的弱引用 通过实现自己的ExcludeRefs 实现对某些特定弱引用对象的忽略，不对其进行内存泄露的监视
+    不监视特定的Activity类
+
+
+

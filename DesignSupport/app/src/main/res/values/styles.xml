@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ErrorText">
+        <item name="android:textColor">@color/custom_error_text_color</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+
+</resources>

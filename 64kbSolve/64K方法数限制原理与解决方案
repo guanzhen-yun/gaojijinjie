@@ -1,0 +1,7 @@
+5.0以前Dalvik虚拟机  Android Support Libraries
+5.0以后ART 执行预编译操作生成 .oat文件
+
+开发阶段:
+将Android Studio工程中每个module包括它的依赖构建生成一个独立的.dex文件，这一步骤通常称为pre-dexing
+将所有.dex文件都包含进APK中，不做任何修改
+每个module对应的.dex文件不会被合并，因此避免了决定哪些类要放到主dex文件中的耗时计算

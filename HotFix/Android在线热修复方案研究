@@ -1,0 +1,48 @@
+在线Crash SDK 检测到严重性的Crash   开发人员根据Crash日志定位分析出问题所在   从线上发布版本对应的代码标签检出一个bugfix分支，并在这个分支上修复问题   开发自测，测试回归验证通过
+自动化构建平台触发APP的构建和补丁文件的生成   APP通过长链接推送或者主动拉取的方法获取补丁文件并在合适时机应用补丁   将bugfix分支修复的代码同步合并到主干分支，确保后续版本中不会出现同样的问题
+
+
+Dexposed  日志记录 性能统计 安全控制 事务处理 异常处理    Xposed思想 Hook
+        函数执行前注入(before)
+        函数执行后注入(after)
+        替换函数执行中的代码段(replace)
+
+        对应XC_MethodHook
+           beforeHookedMethod
+           afterHookedMethod
+
+           XC_MethodReplacement
+              beforeHookedMethod
+              afterHookedMethod
+              replaceHookedMethod
+
+        MethodHookParam参数
+            method 要hook的函数
+            thisObject 这个类的一个实例
+            args 用于传递被注入函数的所有参数
+            setResult 用于修改原函数调用的结果
+
+
+
+
+AndFix
+      初始化补丁管理器
+      加载补丁包
+      添加补丁包
+
+      补丁包生成工具
+
+      apkpatch补丁包生成工具
+
+      usage: apkpatch -f <new> -t <old> -o <output> -k <keystore> -p <***> -a <alias> -e <***>
+
+      模块化开发
+      usage: apkpatch -m <apatch_path...> -o <output> -k <keystore> -p <***> -a <alias> -e <***>
+
+
+Nuwa  ClassLoader加载dex文件        HotFix   DroidFix
+https://github.com/jasonross/Nuwa
+
+补丁生成工具  Nuwa Gradle插件
+nuwaPatches 默认为所有Variant分别生成一个补丁文件patch.jar
+nuwa$[variant.name.capitalize()]Patch 为指定的Variant生成一个补丁文件patch.jar

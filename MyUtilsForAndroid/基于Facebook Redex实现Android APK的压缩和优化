@@ -1,0 +1,142 @@
+专门用于字节码的优化 经过Redex转换后的APK 体积变得更小，运行速度变得更快
+基于管道的方式来优化Android的.dex文件
+
+.java  -- .class  -- .dex  -- .apk
+      javac      dx.bat
+
+字节码相比Java源码而言，可以进行更为全局的、类与类之间的优化 而不是单个类文件的局部优化
+选择基于.dex字节码而不是Java字节码进行优化，是因为某些优化只能在.dex文件中进行
+
+管道的思想   每一个优化的idea可以通过插件的形式集成到管道中，实现即插即用
+   Original.dex  --> Transform 1 --> Transform2 --> Transform3  --> Optimized.dex
+
+减少字节码的意义
+    可以减少APP下载和安装的时间，也可以减少APK安装后占用的存储空间。更少的字节码也意味着需要执行的指令更少，需要加载进内存的代码页发生缺页的情况也更少
+
+混淆和压缩
+    将字节码中可读性强但占用空间的字符串替换成无意义但简短的字符串     mapping.txt 文件映射
+
+使用内联函数
+    在编译期间将函数体直接嵌入该函数的调用处，在编译时不具备函数的性质，不存在执行函数调用产生的开销，提高代码运行性能
+
+无用代码的消除
+    需要处理反射或XML布局文件中对代码的引用等异常情况
+
+Redex的集成和使用
+    依赖的安装
+    brew install autoconf automake libtool python3
+    brew install boost double-conversion gflags glog libevent
+    brew install jsoncpp googletest kotlin # <--- 已添加 kotlin        在这个目录 /usr/local/include/gtest
+
+    export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+    export ANDROID_SDK="/Users/guanzhen/Library/Android/sdk" # 指定 Android SDK 路径
+
+    下载、构建
+    # 从 GitHub 克隆 Redex 的主仓库
+    git clone https://github.com/facebook/redex.git
+
+    # 进入刚刚克隆的 redex 目录
+    cd redex
+
+       # 1. 清理并更新源码
+       make clean && git clean -fdx
+       git submodule update --init --recursive
+
+       # 2. 生成配置脚本
+       autoreconf -ivf
+
+       # 3. (关键！) 设置编译变量，强制所有 C++ 检查使用 C++17 标准
+       export CXX="g++ -std=c++17"
+       export CXXFLAGS="-I$(brew --prefix)/include"
+       export LDFLAGS="-L$(brew --prefix)/lib"
+
+       # 4. 运行配置脚本
+       ./configure --with-googletest=$(brew --prefix googletest)
+
+       # 5. 编译
+       make -j8
+
+       # 6. 安装
+       sudo make install
+
+       # 确保您在 redex 源码目录下
+
+       # 1. (如果新开终端) 设置所有必需的环境变量
+       #    - 强制使用原生 arm64 Homebrew
+       export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+       #    - 指定 Android SDK 路径
+       export ANDROID_SDK="$HOME/Library/Android/sdk"
+       #    - (新添加) 明确指定使用的 Android 平台版本 (请根据您实际安装的版本修改，例如 33 或 34)
+       export ANDROID_PLATFORM_VERSION="android-34"
+
+       # 2. 清理旧的编译产物
+       make clean
+       git clean -fdx
+
+       # 3. 重新生成脚本
+       git submodule update --init --recursive
+       autoreconf -ivf
+
+       # 4. 设置 C++ 编译变量
+       export CXX="g++ -std=c++17"
+       export CXXFLAGS="-I$(brew --prefix)/include"
+       export LDFLAGS="-L$(brew --prefix)/lib"
+
+       # 5. 运行配置脚本
+       #    configure 脚本现在会检测到所有 Android 相关的环境变量
+       ./configure --with-googletest=$(brew --prefix googletest)
+
+       # 6. 开始最终的编译
+       #    这次 make 应该能找到正确的 aapt2 和 android.jar 了
+       make -j8
+
+       # 7. 安装
+       sudo make install
+
+brew install python-packaging
+       使用
+       redex path/to/your.apk -o path/to/output.apk
+       mkdir -p /Users/guanzhen/Desktop/RedexOutput
+redex-all /Users/guanzhen/Desktop/test.apk \
+  --outdir /Users/guanzhen/Desktop/RedexOutput \
+  -p /Users/guanzhen/Desktop/proguard-rules.pro
+
+  redex-all /Users/guanzhen/Desktop/classes.dex \
+    --outdir /Users/guanzhen/Desktop/RedexOutput \
+    -p /Users/guanzhen/Desktop/proguard-rules.pro
+
+  redex /Users/guanzhen/Desktop/test.apk -o /Users/guanzhen/Desktop/RedexOutput
+
+
+    export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:$PATH"  配置在~/.zshrc
+     source ~/.zshrc
+
+redex-all --outdir /Users/guanzhen/Desktop/RedexOutput /tmp/apk_extracted/classes.dex -p /Users/guanzhen/Desktop/proguard-rules.pro
+    # 如果有多个 DEX，全部指定
+
+
+export ANDROID_SDK="$HOME/Library/Android/sdk"
+export ANDROID_PLATFORM_VERSION="android-34"
+export CXX="g++ -std=c++17"
+export CXXFLAGS="-I$(brew --prefix)/include"
+export LDFLAGS="-L$(brew --prefix)/lib"
+
+redex-all \
+  --dex-files classes.dex classes2.dex classes3.dex \
+  --outdir ./output_dex \
+  -c redex.config
+
+
+redex-all \
+  --dex-files classes.dex \
+  --outdir ./output_dex \
+  -c redex.config \
+  -p proguard-rules.pro
+
+
+
+  下面两个可以了
+  redex-all classes.dex --outdir ./output -c redex.config
+  unzip app-debug.apk -d output_dir
+
+

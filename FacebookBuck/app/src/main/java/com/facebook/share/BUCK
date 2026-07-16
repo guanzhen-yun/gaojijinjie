@@ -1,0 +1,6 @@
+java_binary(
+  name = 'ui_jar',
+  deps = [
+    ':ui',
+  ],
+)

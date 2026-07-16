@@ -1,0 +1,18 @@
+构造函数注入
+Setter函数注入
+接口注入
+
+
+开源框架的选择
+   ButterKnife
+   RoboGuice
+       View的注入
+       资源的注入
+       系统服务的注入
+       POJO的注入
+       BroadcastReceiver ContentProvider  Service
+
+
+   Dagger
+
+   Dagger2

@@ -1,0 +1,27 @@
+相对而言更平的学习曲线
+轻量级
+高度可互操作且无缝兼容Java
+完美的集成Android Studio以及Gradle
+
+
+Kotlin语言的特性
+    可表达性
+    空类型安全
+    扩展函数
+
+添加Kotlin的Gradle插件依赖
+应用Kotlin插件
+添加Kotlin标准函数库到工程的依赖中
+配置Kotlin源文件夹（与Java源文件夹区分开） main.java.srcDirs("src/main/kotlin")
+
+将Java类转换成Kotlin类
+
+
+Anko函数库
+
+
+Kotlin in Action  https://www.manning.com/books/kotlin-in-action
+Kotlin for Android Developers  https://leanpub.com/kotlin-for-android-developers
+awesome-kotlin  https://github.com/JavaBy/awesome-kotlin
+
+

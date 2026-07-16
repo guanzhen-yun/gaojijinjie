@@ -1,0 +1,38 @@
+chrome://inspect
+
+视图布局监视
+数据库监视
+
+网络监视
+    网络模块使用的是HTTPUriConnection     StethoURLConnectionManager  preConnect   postConnect   interpretResponseStream   httpExchangeFailed
+    preConnect 调用时机在HTTPURLConnection已经配置完成 但还没有发起实际的网络请求，比如说connect
+    postConnect 调用时机在HTTPURLConnection成功和服务器交换了HTTP消息（请求头部+实体，以及响应头部），但还没有处理响应的实体数据
+    interpretResponseStream 负责拦截HTTPURLConnection.getInputStream()的数据并发送给Stetho
+    httpExchangeFailed标识在preConnect和interpretResponseStream这两个生命周期之间发生了不可恢复的错误
+
+    网络模块使用的是OkHttp
+
+    dumpapp 以命令行的方式提供对APP的监视功能 该程序位于stetho代码路径下的stetho/scripts/dumpapp中，需要安装python3
+    brew install python3
+
+    git clone https://github.com/facebook/stetho.git
+
+    ./dumpapp -l
+    crash files hprof  prefs  这些是dumpapp默认提供的插件 用于实现对APP的dump操作
+    HprofDumperPlugin  在sdcard上生成hprof文件，并将文件的绝对路径显示给开发者
+    SharedPreferencesDumperPlugin 以命令行方式提供对SharePreference的读写操作
+    CrashDumperPlugin 模拟APP Crash 可用于测试代码对Crash的处理流程，包含三种不同的Crash策略 throw kill 和 exit
+    FilesDumperPlugin 提供对APP内部存储的文件操作功能，包括查看内部存储文件、文件目录结构，以及导出内部存储的文件到可访问的外部存储上
+
+    提供可扩展插件编写能力，开发者可以根据项目的实际需求，开发自己的插件，从而更灵活的操作APP，插件的编写很简单
+
+    插件的编写
+    插件的集成
+    插件的使用   ./dumpapp hello
+
+Javascript控制台   开发者可以通过在Javascript控制台中执行Javascript代码，来和APP设置Android SDK进行交互  可以在控制台中输入Javascript代码了
+
+
+
+
+

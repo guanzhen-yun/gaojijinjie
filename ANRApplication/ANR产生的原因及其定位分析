@@ -1,0 +1,31 @@
+只有当应用程序的UI线程响应超时才会引起ANR，超时产生的原因：
+   当前的事件没有机会得到处理，例如UI线程正在响应另外一个事件，当前事件由于某种原因被阻塞了
+   当前的事件正在处理，但是由于耗时太长没能及时完成
+
+Activity/View  ----  KeyDispatchTimeout  5s
+BroadcastReceiver ---- BroadcastTimeout  10s
+Service --- ServiceTimeout    20s
+
+应用程序UI线程存在耗时操作
+应用程序的UI线程等待子线程释放某个锁
+耗时的动画需要大量的计算工作
+
+
+/data/anr/traces.txt
+
+adb pull /data/anr/traces.txt ~/Desktop/
+
+ANR的避免和检测
+   StrictMode :
+       ThreadPolicy:
+           detectCustomSlowCalls 检测自定义耗时操作
+           detectDiskReads 检测是否存在磁盘读取操作
+           detectDiskWrites 检测是否存在磁盘写入操作
+           detectNetwork 检测是否存在网络操作
+       虚拟机策略VmPolicy:
+           detectActivityLeaks  检测是否存在Activity泄露
+           detectLeakedClosableObjects 检测是否存在未关闭的Closable对象泄露
+           detectLeakedSqlLiteObjects 检测是否存在Sqlite对象泄露
+           setClassInstanceLimit 检测类实例个数是否超过限制
+
+BlockCanary  利用主线程的消息队列处理机制 通过对比消息分发开始和结束的时间点来判断是否超过设定的时间，如果是，则判断为主线程卡顿

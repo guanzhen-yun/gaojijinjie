@@ -1,0 +1,58 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.example.myutilsforandroid'
+    compileSdkVersion = 34
+
+    defaultConfig {
+        applicationId "com.example.myutilsforandroid"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_1_8
+    }
+    dexOptions {
+        // 强制使用旧版 DEX 格式
+        // 注意：--force-dex-version 这个参数在D8中可能不被推荐或已废弃
+        // 使用 --min-sdk-version 更为可靠
+        additionalParameters = ['--min-sdk-version=21']
+
+        // 禁用 R8 的 Compact DEX 优化
+        // AGP 7.0+ 引入了新的API来控制这个，但用 additionalParameters 也可以
+        // 只有在高版本AGP和高版本minSdk时才有意义
+        if (project.android.hasProperty('compileSdkVersion')) {
+            // additionalParameters += 是正确的，确保不会覆盖上面的设置
+            additionalParameters += '--no-compact-dex'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+
+    debugImplementation 'com.facebook.stetho:stetho:1.6.0'
+    debugImplementation 'com.facebook.stetho:stetho-urlconnection:1.3.1'
+
+    debugImplementation 'com.facebook.stetho:stetho-okhttp3:1.6.0'
+    debugImplementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    debugImplementation 'com.facebook.stetho:stetho-js-rhino:1.6.0'
+
+    debugImplementation 'com.github.chuckerteam.chucker:library:4.0.0'
+    releaseImplementation 'com.github.chuckerteam.chucker:library-no-op:4.0.0'
+
+    debugImplementation 'com.squareup.leakcanary:leakcanary-android:1.3.1'
+    releaseImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.3.1'
+    testImplementation 'com.squareup.leakcanary:leakcanary-android-no-op:1.3.1'
+}

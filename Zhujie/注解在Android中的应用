@@ -1,0 +1,8 @@
+编译相关注解 @Override @Deprecated @SuppressWarnings  @SafeVarargs  @Generated  @FunctionalInterface
+资源相关注解 @PostConstruct  @PreDestroy  @Resource   @Resources
+元注解 @Target  @Retention SOURCE(只保留在java源码里)  CLASS编译时注解(只保留在java源码和class文件里 不会加载到虚拟机中) RUNTIME运行时注解(在运行时有注解信息 与反射配合使用)
+
+编译时注解  javac -processor
+
+LoganSquare
+AutoService

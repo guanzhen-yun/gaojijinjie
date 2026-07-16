@@ -1,0 +1,66 @@
+WebView远程代码执行
+     对于API > 16 规定允许被调用的本地Java函数必须使用@JavascriptInterface注解进行标记
+     API <= 16的系统，强烈建议不要再使用addJavascriptInterface接口，转而使用safe-java-js-webview-bridge这个函数库
+     移除Android系统内部的如下默认接口
+        removeJavascriptInterface("searchBoxJavaBridge_")
+        removeJavascriptInterface("accessibility")
+        removeJavascriptInterface("accessibilityTraversal")
+
+WebView密码明文保存   data/data/包名/webview.db文件中   显示设置不在WebView中保存密码
+
+Android本地拒绝服务
+   Intent.get***Extra()     攻击者通过构造自定义序列化类对象，通过Intent.put***Extra()函数设置给Intent 组件由于无法找到序列化类对象的定义，抛出异常导致崩溃
+   1.非法序列化对象导致的ClassNotFoundException
+     getSerializableExtra()获取序列化类对象时，如果没有增加异常捕获逻辑，那么第三方攻击者可以通过构造应用中不存在的序列化类作为extra传入Intent
+
+   2.空Action导致的NullPointerException
+
+   3.强制类型转换导致的ClassCastException
+     在需要强制类型转换的函数调用中，例如getSerializableExtra
+
+   4.数组越界导致的IndexOutOfBoundsException
+     Intent.get***ArrayExtra 如果没有对数组边界做判断，而是使用约定的数组长度，会被攻击者利用
+
+
+   本地拒绝服务解决方案总结起来有：
+      将不需要给其它APP调用的组件在AndroidManifest.xml文件中设置exported="false"
+      使用Intent获取extra数据时增加try...catch异常捕获
+      注意getAction为空的处理
+      使用Intent获取数组，列表等数据时要做长度校验
+      强制类型转换时要增加try...catch异常捕获
+
+SharedPreference全局任意读写
+      MODE_PRIVATE 私有读写，只有自己的APP可以访问
+      MODE_WORLD_READABLE 全局可读，其他APP也可以读取
+      MODE_WORLD_WRITEABLE 全局可写，其他APP也可以写入
+
+密钥硬编码 用于敏感数据传输和本地数据加密的密钥，不能硬编码在代码中
+
+AES/DES/RSA弱加密
+    使用DES而不是AES加密算法: DES是一种弱对称加密算法
+    AES使用不安全的加密模式 加密模式有ECB、CBC、CFB  ECB模式是不安全的
+    使用不安全的密钥长度 如果使用RSA加密，密钥长度小于512bit，也是不安全的
+    硬编码初始化向量：使用初始化向量时，将其硬编码到代码或者配置文件中
+    RAS加密时没有使用padding: 使用RSA公钥时通常会绑定一个padding 这是因为no-padding方式的RSA更容易遭到攻击
+
+随机函数使用错误   4.2之前 seed相同会生成重复的随机数
+             如果不调用setSeed 会从系统中位于/dev/urandom的随机源中获取seed值
+
+WebView忽略SSL证书 忽略该证书的错误 会导致中间人攻击 从而导致用户隐私数据的泄露
+
+HTTPS证书弱校验
+      自定义X509TrustManager未实现安全校验   如果目标URL服务器下发的证书不在已信任证书列表中，或该证书不是权威机构颁发的而是自签名的，那么会出现SSLHandshakeException异常
+      应该提供与服务器对应的证书，并进行校验
+
+      自定义HostnameVerifier默认接受所有域名    在SSL握手期间，如果URL对应的主机名和服务器端标识的主机名不匹配，那么HTTPS验证机制会回调到HostnameVerifier接口的verify方法，如果该方法中没有做任何校验
+      而直接返回true，那么会允许所有域名，从而导致漏洞的存在
+
+      SSLSocketFactory信任所有证书   极易导致中间人攻击，并被控制整个通信内容
+
+
+PendingIntent使用不当
+如果在使用PendingIntent时，封装的Intent是隐式的，很容易遭到攻击者嗅探或者劫持，导致Intent中的内容泄露
+
+
+
+

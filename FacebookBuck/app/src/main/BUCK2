@@ -1,0 +1,25 @@
+android_resources(
+  name = 'res',
+  res = 'res',
+  assets = 'assets',
+)
+
+android_library(
+   name = 'src',
+   srcs = glob(['src/**/*.java']),
+   deps = [
+     ':res',
+   ],
+)
+
+android_binary(
+  name = 'messenger',
+  manifest = 'AndroidManifest.xml',
+  keystore = '//keystore:prod',
+  package_type = 'release',
+  proguard_config = 'proguard.cfg',
+  deps = [
+    ':res',
+    ':src'
+  ],
+}

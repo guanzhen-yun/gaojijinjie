@@ -1,0 +1,20 @@
+java_library(
+  name = 'concurrent',
+  srcs = glob(['concurrent/*.java']),
+  deps = [
+    '//java/com/facebook/base:base',
+    '//java/com/facebook/common/collect:collect'
+  ],
+)
+
+//concurrent下的代码需要依赖collect包下的代码 正确写法如上所示
+
+//下面的无效
+
+java_library(
+  name = 'concurrent',
+  srcs = glob(['collect/*.java', 'concurrent/*.java']),
+  deps = [
+    '//java/com/facebook/base:base',
+  ],
+)

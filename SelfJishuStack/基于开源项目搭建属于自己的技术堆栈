@@ -1,0 +1,36 @@
+APP整体架构
+   应用层:  用户  表现层Presentation  领域层Domain   数据层Data
+   基础框架层
+       组件层: 二维码扫描  手势密码  安全键盘  插件框架  推送服务  埋点统计  社交分享  Hybrid混合开发  事件总线
+       基础层：网络通信  数据库操作  JSON解析 日志记录  加解密 XML解析 依赖注入 图片缓存
+       跨平台层：I/O操作 字符编码转换 日志记录  日期时间 消息处理 线程 互斥锁 条件变量
+       系统： Android  IOS  WindowsPhone
+技术选型的考察点：
+    特性  可用性  性能  文档  技术支持  大小   方法数
+日志记录:
+    Logger: https://github.com/orhanobut/logger  格式化输出  包含线程、类、方法信息  支持跳转到源码处  支持格式化输出JSON、XML格式信息
+    LogUtils:https://github.com/pengwei1024/LogUtils   List Set Map 数组等格式化输出
+    timber:https://github.com/JakeWharton/timber 日志树组合：Logcat记录树 文件记录树  网络记录树
+Json解析能力
+    gson https://github.com/google/gson
+    jackson  https://github.com/FasterXML/jackson
+    Fastjson https://github.com/alibaba/fastjson    fastjson.android
+    LoganSquare https://github.com/bluelinelabs/LoganSquare
+数据库操作能力
+    ActiveAndroid
+    ormlite
+    greenDAO 每秒数千条记录CRUD操作
+    Realm
+网络通信能力
+    android-async-http   useLibrary 'org.apache.http.legacy'   HttpClient   'cz.msebera.android:httpclient:4.3.6'  1.2MB(包含httpclient)
+    OKHttp 支持HTTP/2 SPDY   okio  392kb(okio)
+    Volley HttpURLConnection  数据量小的通信频繁的场景 'com.mcxiaoke.volley:library:1.0.19'  94kb
+    Retrofit REST API   333kb(包含gson)
+图片缓存和显示能力
+   BitmapFun  71kb
+   Picasso   adapter中正常的处理ImageView回收和下载的取消   使用尽量小的内存实现复杂的图像变换
+   Glide 支持GIF格式图片的显示  滚动列表做了尽可能流畅的优化  475kb
+   Fresco 两级内存缓存和一级磁盘缓存   渐进式地加载JPEG图片 显示GIF和WebP动画   3.4MB
+   Android-Universal-Image-Loader  162kb
+
+考虑和React Native依赖库的复用

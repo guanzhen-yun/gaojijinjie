@@ -1,0 +1,21 @@
+提升Android Studio工程的构建速度
+提高应用的启动速度
+支持多团队并行开发
+在线动态加载或者更新模块
+按需加载不同的模块，实现灵活的功能配置
+
+需要解决的问题：
+  资源和代码的加载
+  Android生命周期的管理和组件的注册
+  插件APK和宿主APK资源引用的冲突解决
+
+宿主与插件
+
+DexClassLoader
+
+开源框架:
+    android-pluginmgr   只支持Activity 不支持其他组件   基于DexMaker动态热部署
+    dynamic-load-apk  基于代理方式   插件需要遵循一定规则  不支持通过this调用组件的方法，需要通过that调用   不支持隐式调用APK内部的Activity
+    DynamicAPK（携程） 实现多APK/DEX加载的插件框架  不基于代理方式 通过修改aapt实现插件中资源的管理 插件工程不支持Native代码 不支持对Library工程、aar、maven远程仓库的依赖
+    DroidPlugin (360) 插件中的组件不需要在宿主中注册 插件APK不支持自定义资源的Notification  无法注册具有特殊IntentFilter的四大组件 缺乏对Native层的Hook操作
+    Small 所有插件支持内置于宿主包中 通过设定URI,宿主以及Native应用插件、Web插件 在线网页等能够方便地进行通信 支持Android ios HTML5 三者可以通过同一套Javascript接口实现通信 暂不支持Service的动态注册(可以预先注册在宿主里)

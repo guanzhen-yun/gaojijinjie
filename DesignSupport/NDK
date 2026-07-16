@@ -1,0 +1,20 @@
+ABI Application Binary Interface
+
+System.loadLibrary(libName)
+  配置ndk.dir变量
+  在Gradle中配置NDK模块
+  添加C/C++文件到指定目录
+
+  默认路径 [module]/src/main/jni/
+  指定路径
+  sourceSets.main {
+          jni.srcDirs 'src/main/source'
+  }
+
+ so文件读取
+ x86设备，优先读取libs/x86，否则armeabi-v7a, 否则armeabi
+ NDK平台不是向后兼容，而是向前兼容 推荐使用midSdkVersion对应的编译平台
+ 当存在多个.so文件，应该让所有的.so文件都动态链接相同的C++运行时
+ ndk.abiFilters
+ 通过PackageManager安装后 小于5.0 .so位于App的nativeLibraryPath目录中  否则位于nativeLibraryRootDir/CPU_ARCH目录中
+ 在应用市场上传指定ABI版本的APK。

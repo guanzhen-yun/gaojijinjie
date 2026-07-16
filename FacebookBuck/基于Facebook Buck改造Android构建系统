@@ -1,0 +1,93 @@
+brew update
+brew tap facebook/fb
+brew install --HEAD buck
+
+git clone https://github.com/facebook/buck.git
+cd buck
+ant
+./bin/buck --help
+
+export PATH=$HOME/buck/bin:$PATH
+
+安装Watchman
+brew install watchman
+
+ANDROID_NDK_REPOSITORY 包含多个NDK版本的目录
+
+touch .buckconfig && buck quickstart
+
+    --dest-dir 生成的Android工程的目录
+    --android-sdk电脑上Android SDK的目录
+
+apps
+    myapp
+      AndroidManifest.xml
+      BUCK
+      debug.keystore
+      debug.keystore.properties
+    java
+       com
+         example
+           activity
+             BUCK
+             MyFirstActivity.java
+       local.properties
+       README.md
+    res
+      AndroidManifest.xml
+      com
+        example
+          activity
+             BUCK
+          res
+
+
+buck project --ide IntelliJ  创建IntelliJ工程
+
+构建规则 android_library  android_binary  android_resource
+   name:构建规则的名字
+   deps:构建规则的依赖项
+   visibility:可见性
+
+构建目标  //java/com/facebook/share:ui
+  //表示路径是相对于工程根目录
+  表示BUCK位于java/com/facebook/share 目录中
+  ui表示构建规则的名字
+
+   buck build //java/com/facebook/share:share
+   buck build java/com/facebook/share:share
+   buck build java/com/facebook/share/:share
+   buck build java/com/facebook/share/  相当于 buck build java/com/facebook/share:share
+
+构建文件
+  java/com/facebook/base/BUCK
+  java/com/facebook/common/BUCK
+  java/com/facebook/common/collect/BUCK
+
+构建目标模式
+   匹配到 '//apps/myapp:app'
+   '//apps/myapp:app'
+
+   匹配到'//apps/myapp:app_debug'  和 '//apps/myapp:app_release'
+   '//apps/myapp:'  以冒号结尾的构建目标模式可以匹配到同一目录中的构建目标
+
+   匹配到'//apps:common' and '//apps/myapp:app'
+   '//apps/...'  以/...结尾的构建目标模式可以匹配到该目录及子目录中的构建目标
+
+
+Exopackage 很小的壳程序 包含用于启动和加载一个Android应用所需的最少代码和资源
+
+1.手动下载工程依赖的第三方Jar包或者aar包  Maven Central和JCenter方式在Buck中不可用
+2.将R.*常量修改为非final的  switch case 变成 if else
+3.创建BUCK文件  libs下BUCK文件
+根目录新建.buckconfig文件  buck build antennapod  构建APP   buck install antennapod 安装到设备或模拟器
+4.编译Buck的buck-android-support   在Buck源码根目录执行 buck build buck-android-support 生成支持库的jar文件 复制到AntennaPod工程根目录下面的libs目录下
+5.Exopackage的使用
+   改造自定义的Application类
+
+执行buck install --run antennapod 安装例子工程
+
+
+OkBuck    OkBuck,underneath the hood   手把手OkBuck教程:应用到AndroidTDDBootStrap项目
+
+

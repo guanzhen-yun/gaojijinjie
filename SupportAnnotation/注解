@@ -1,0 +1,11 @@
+1.Nullness注解 @Nullable @NonNull
+2.资源类型注解 @LayoutRes
+3.类型定义注解 @IntDef
+4.线程注解 @UiThread @MainThread @WorkerThread @BinderThread
+5.RGB颜色值注解 @ColorInt
+6.值范围注解 @Size @IntRange @FloatRange
+7.权限注解 @RequiresPermission
+8.重写函数注解 @CallSuper
+9.返回值注解 @CheckResult
+10.@VisibleForTesting
+11.@Keep

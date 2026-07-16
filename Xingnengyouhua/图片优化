@@ -1,0 +1,24 @@
+图片的格式：
+JPEG  PNG  GIF  BMP  WebP
+
+Android支持的 JPEG  PNG WebP
+
+JPEG:有损压缩图像标准格式  它不支持透明和多帧动画  通过控制压缩比可以调整图片的大小
+PNG:无损压缩图片格式 支持完整的透明通道 有ARGB四个通道 PNG占用空间一般比较大
+GIF:支持多帧动画
+WebP:支持有损和无损压缩、支持完整的透明通道、也支持多帧动画
+
+图片的压缩
+   无损压缩ImageOptim 通过优化PNG压缩参数，移除冗余元数据以及非必需的颜色配置文件等方式，在不牺牲图片质量的前提下，即减小了PNG图片占用的空间，又提高了加载的速度。
+
+   有损压缩ImageAlpha 图片大小得到极大的降低，图片质量同时也会受到一定程度的影响
+
+   有损压缩TinyPNG
+   JPEGMini  MozJPEG
+
+   PNG/JPEG转换为WebP  低于4.0 使用webp-android-backport   文件大小减少45%
+   WebP转换工具可以选择智图和iSparta
+
+   尽量使用NinePatch格式的PNG图   sdk/tools/draw9patch     Create 9-Patch File
+
+图片的缓存  为了达到应用中图片缓存的最优，我们需要根据具体的业务需求，来选择对应的开源框架

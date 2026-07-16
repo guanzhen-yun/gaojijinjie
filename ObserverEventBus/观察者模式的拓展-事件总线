@@ -1,0 +1,11 @@
+事件Event: 普通事件和粘滞事件
+订阅者Subscriber   onEvent()
+发布者Publisher post()
+总线EventBus 负责订阅者、事件等信息的存储，同时处理事件的流动和分发
+
+EventBus   3.0为编译时注解   @Subscribe
+otto
+AndroidEventBus
+xBus
+
+BroadcastReceiver 适用于监听系统级别的广播事件

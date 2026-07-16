@@ -1,0 +1,36 @@
+腾讯Bugly  百度MTJ  友盟SDK
+
+Crash的捕获
+Crash堆栈信息的获取
+Crash日志的上报
+
+Java层Crash捕获机制
+    CheckedException(编译时异常)   UnCheckedException(运行时异常)
+    UncaughtExceptionHandler
+       线程信息
+       SharedPreference信息
+       系统设置  URI：content://settings/system   content://settings/secure    content://settings/global    System  Secure  Global
+       Logcat中的日志记录
+       自定义Log文件中的内容
+       MemInfo信息 内存使用情况
+
+
+Native层Crash捕获机制
+     C++异常
+     Fatal Signal异常
+          自定义处理信号: 进程为需要处理的信号提供信号处理函数
+          忽略信号：进程忽略不感兴趣的信号（SIGKILL 和SIGSTOP忽略不了）
+          使用系统的默认处理：使用内核的默认信号处理函数，默认情况下，系统对大部分信号的缺省操作是终止进程
+     抓取Logcat日志(开启新进程在Service中进行)
+     Google Breakpad  将相关堆栈信息写入minidump格式文件中  通过addr2line工具将dump文件中的函数地址转换成对应的代码行数
+
+
+Crash的上报
+     堆栈信息
+     应用的版本号
+     系统类型及版本号
+     手机设备型号
+     手机唯一的设备ID
+     渠道号
+     Crash发生的时间
+     应用的包名

@@ -1,0 +1,141 @@
+import re
+
+jar_deps = []
+for jarfile in glob(['libs/*.jar']):
+  name = 'jars__' + re.sub(r' ^.*/([^/]+)\.jar$', r'\1', jarfile)
+  jar_deps.append(':' + name)
+  prebuilt_jar(
+    name = name,
+    inary_jar = jarfile,
+  )
+
+android_library(
+   name = 'all-jars',
+   exported_deps = jar_deps,
+)
+
+为每一个本地.aar文件创建一个规则
+android_prebuilt_aar(
+   name = 'appcompat',
+   aar = 'libs/appcompat-v7-23.2.0.aar',
+)
+
+presto_gen_aidls = []
+for aidlfile in glob(['src/com/aocate/presto/service/*.aidl']):
+   name = 'presto_aidls__' + re.sub(r' ^.*/([^/]+)\.aidl$', r' \1', aidlfile)
+   presto_gen_aidls.append(':' + name)
+   gen_aidl(
+      name = name,
+      aidl = aidlfile,
+      import_path = 'src',
+   )
+
+android_library(
+   name = 'presto-aidls',
+   srcs = presto_gen_aidls,
+)
+
+创建一个android_build_config类型的规则
+android_build_config(
+  name = 'build-config',
+  package = 'de.danoeh.antennapod',
+)
+
+将工程中每个Library Module以android_library形式封装
+// Module dslv 资源的封装
+android_resource(
+   name = 'dslv-res',
+   package = 'com.mobeta.android.dslv',
+   res = 'submodules/dslv/library/res',
+)
+
+// Module dslv 代码的封装
+android_library(
+  name = 'dslv-lib',
+  srcs = glob(['submodules/dslv/library/src/**/*.java']),
+  deps = [
+    ':all-jars',
+    ':dslv-res',
+  ],
+)
+
+// Module presto 代码的封装
+android_library(
+  name = 'presto-lib',
+  srcs = glob(['src/com/aocate/**/*.java']),
+  deps = [
+    ':all-jars',
+    ':presto-aidls',
+  ],
+)
+
+定义统一的android_resource和android_library 封装所有Module的资源和代码
+android_resource(
+   name = 'res',
+   package = 'de.danoeh.antennapod',
+   res = 'res',
+   assets = 'assets',
+   deps = [
+     ':appcompat',
+     ':dslv-res',
+   ]
+)
+
+android_library(
+  name = 'main-lib',
+  srcs = glob(['src/de/**/*.java']),  //如果glob()有包含ExopackageApplication类文件 需要排除它  excludes = [APP_CLASS_SOURCE]
+  deps = [
+    ':all-jars',
+    ':appcompat',
+    ':build-config',
+    ':dslv-lib',
+    ':presto-lib',
+    ':res',
+  ],
+)
+
+签名
+keystore(
+  name = 'debug_keystore',
+  store = 'keystore/debug.keystore',
+  properties = 'keystore/debug.keystore.properties',
+)
+
+打包APK
+android_library(
+  name = 'antennapod',
+  manifest = 'AndroidManifest.xml'
+  keystore = ':debug_keystore',
+  deps = [
+     ':main-lib',
+  ],
+)
+
+APP_CLASS_SOURCE = 'src/de/danoeh/antennapod/AppShell.java'
+
+android_library(
+  name = 'application-lib',
+  srcs = [APP_CLASS_SOURCE],
+  deps = [
+    ':build-config',
+    ':jars__buck-android-support',
+  ],
+)
+
+//最后修改android_binary规则
+android_binary(
+  name = 'antennapod',
+  manifest = 'AndroidManifest.xml'
+  keystore = ':debug_keystore',
+  use_split_dex = True,  //使用Exopackage要求App拆分成多个dex文件
+  exopackage_modes = ['secondary_dex'], //保证BuildConfig.EXOPACKAGE_FLAGS被正确设置
+  primary_dex_patterns = [ //指明deps中依赖中哪些.class文件是放到主dex中
+    '^de/danoeh/antennapod/AppShell^',
+    '^de/danoeh/antennapod/BuildConfig^',
+    '^com/facebook/buck/android/support/exopackage/',
+  ],
+  deps = [
+     ':application-lib',
+     ':main-lib'
+  ],
+)

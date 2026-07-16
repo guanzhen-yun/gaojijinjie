@@ -1,0 +1,68 @@
+Java代码的混淆   Proguard   DexGuard(付费的)
+    Proguard：压缩 通过分析字节码，能够检测并移除没有使用到的类、字段、方法和属性
+             优化  优化Java字节码，同时移除没有使用到的指令
+             混淆  使用无意义的简短字母组合对类名、字段名和方法名进行重命名
+             预检验  对上述处理后的代码进行预检验
+
+    'proguard-android-optimize.txt'  在 Android SDK tools/proguard目录中
+        -dontusemixedcaseclassnames  混淆时不使用大小写混合类名
+        -dontskipnonpubliclibraryclasses 指定不去忽略非公共的类库
+        -verbose 混淆过程打印日志时的级别
+        -dontoptimize 不使用优化方案   (dex打包时会自己做优化操作，不希望代码经过Proguard的优化和预校验)
+        -dontpreverify 混淆时不做预校验
+
+        -keepattributes *Annotation*  如果项目中使用到注解，需要保留注解属性
+
+        -keepclasseswithmembernames class * {  保持native 方法不作混淆
+            native <methods>;
+        }
+
+        -keepclassmembers public class * extends android.view.View {  保持Views中的setter和getter方法不混淆 保证动画能够正常执行
+           void set*(***);
+           *** get*();
+        }
+
+        -keepclassmembers class * extends android.app.Activity {  保持Activity中参数是View类型的函数 保证在XML文件中配置的onClick属性的值能够正常调用到
+           public void *(android.view.View);
+        }
+
+        -keepclassmembers enum * {   保证枚举类型中的函数
+            public static **[] values();
+            public static ** valueOf(java.lang.String);
+        }
+
+        -keepclassmembers class * implements android.os.Parcelable {  保持Parcelable类中的CREATOR不被混淆
+          public static final android.os.Parcelable$Creator CREATOR;
+        }
+
+        -keepclassmembers class **.R$* {
+            public static <fields>;
+        }
+
+        -dontwarn android.support.**  不显示警告信息
+
+
+
+    proguard-rules.pro
+        公共的混淆规则
+        APP特有的混淆规则  例如某些类会被反射调用，需要解除混淆
+        第三方函数库或者SDK的混淆规则
+
+
+    生成的文件 build/outputs/mapping/release
+       dump.txt  列出生成的APK文件中所有class文件的内部结构
+       mapping.txt 列出混淆前的Java源码和混淆后的类、方法和属性名字之间的映射
+       seeds.txt 列出未混淆的类和成员
+       usage.txt 列出从apk文件中剥离的代码
+
+    Proguard混淆规则汇总  android-proguard-snippets     android-proguard-cn
+
+Native(C & C++)代码的混淆
+    使用花指令 使得Native代码在被反汇编时出错
+    Obfuscator-LLVM    AndroidObfuscation-NDK
+
+资源文件的混淆
+   提高APP被破解的难度
+   减少APP的最终包大小
+   美团：修改AAPT在处理资源文件相关的源码达到资源文件名的替换
+   微信：通过直接修改resources.arsc文件达到资源文件名的混淆   AndResGuard

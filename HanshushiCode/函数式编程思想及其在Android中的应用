@@ -1,0 +1,13 @@
+RxJava RxAndroid
+Agera框架
+
+
+Observable  发送消息   onNext()   onComplete()  onError()
+Subscriber 接收消息
+
+Operators
+
+
+
+
+

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path path="log/" name="logs" />
+    <!-- TODO: add this only if we want to share resume files if sharing from the cache fails
+    <files-path path="torrent/resume/" name="torrents" />
+    -->
+    <cache-path path="/" name="torrent-cache" />
+</paths>

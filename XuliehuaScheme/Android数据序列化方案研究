@@ -1,0 +1,19 @@
+Serializable 序列化-Java对象转换成字节序列的过程   反序列化-字节序列恢复成Java对象的过程   基于磁盘或者网络
+       使用了反射机制 创建很多临时对象
+
+Parcelable 基于内存 读写速度快
+
+SQLiteDatabase    sqlcipher加密     /data/data/PACKAGE_NAME/database
+
+SharedPreferences XML文件   /data/data/PACKAGE_NAME/shared_prefs   conceal加解密   secure-preferences
+
+JSON JavaScript Object Notation
+
+Protocol Buffers及  Nano-Proto-Buffers(移动端)
+
+FlatBuffers 注重性能和资源使用的序列化类库 优化数据读取的性能
+     序列化过程不需要打包和拆包  结构数据以二进制形式保存
+     内存占用少、性能高 数据访问时唯一的内存需求就是缓冲区
+     强类型系统设计
+     支持跨平台
+

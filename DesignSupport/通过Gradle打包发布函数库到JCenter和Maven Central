@@ -1,0 +1,27 @@
+ JCenter:
+ 基于CDN分发函数库，JCenter提供了更快的下载速度
+ JCenter是最大的Java仓库，可以说Maven Central是JCenter的一个子集，托管在Maven Central中的函数库，几乎也都托管在JCenter上面
+ 上传函数库到JCenter上面是一件非常简单的事情，Bintray的用户界面对用户友好
+ 如果想要同时将函数上传到Maven Central上面，Bintray网站上通过简单的点击操作就可以完成。
+
+
+ Maven Central 托管在sonatype上面
+ JCenter 托管在bintray上面
+
+GROUP_ID:ARTIFACT_ID:VERSION
+
+gradle下载的函数库无非就是jar包或者aar包以及一些配置文件和签名文件
+
+上传函数库到JCenter
+1.Bintray网站注册账号  https://bintray.com/signup/oss  被JFrog替换了
+2.创建Sonatype账号 https://issues.sonatype.org/secure/Dashboard.jspa  也不能用了
+3.在Bintray网站使能自动签名  brew install gpg     gpg --gen-key  gpg --list-keys
+gpg --keyserver hkp://pool.sks-keyservers.net --send-keys PUBLIC_KEY_ID
+gpg -a --export your_email > public_key_sender.asc
+gpg -a --export-secret-key your_email > private_key_sender.asc
+4.生成POM相关信息
+./gradlew install 在本地M2仓库中安装上面的aar文件
+5.上传函数库到Bintray
+./gradlew bintrayUpload
+6.发布Bintray用户仓库到JCenter
+7.同步函数库到Maven Central

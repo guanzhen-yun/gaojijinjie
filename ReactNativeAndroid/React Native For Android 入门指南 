@@ -1,0 +1,44 @@
+Homebrew
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+nvm Node版本管理器   brew install nvm  安装nvm
+vim $HOME/.bashrc
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+source $HOME/.bashrc 激活nvm     ~/.nvm/nvm.sh    .bash_profile 这个文件配置一下
+
+或者这样安装
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
+
+或者
+wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash
+
+
+Node.js     https://nodejs.org/en/
+nvm install node && alias default node
+
+
+watchman  brew install watchman
+
+flow    brew install flow    JavaScript代码静态类型检查的工具
+
+brew update && brew upgrade
+
+安装react-native   npm install -g react-native-cli
+
+生成工程  npx @react-native-community/cli init AwesomeProject       AwesomeProject/android/  创建Android工程
+
+nvm install --lts
+
+
+compile ‘com.facebook.react:react-native:0.18.+’
+
+https://bintray.com/bintray/jcenter/com.facebook.react%3Areact-native/view   //不存在了
+
+node_modules 上传到svn/git
+
+学习Javascript语言，建议学习最新的ES6语法规范
+学习React框架，了解React生命周期等基础知识
+学习React Native框架
+具备Android、iOS平台的基本开发常识

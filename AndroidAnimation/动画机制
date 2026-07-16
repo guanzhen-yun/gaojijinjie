@@ -1,0 +1,26 @@
+1.逐帧动画 AnimationDrawable addFrame
+2.补间动画
+  插值器Interpolator
+  透明度 AlphaAnimation
+  大小 ScaleAnimation
+  位移 TranslateAnimation
+  旋转 RotateAnimation
+
+3.属性动画
+  Evaluator 估值器
+  AnimatorSet
+  ValueAnimator
+  ObjectAnimator
+
+4.过渡动画 Transition Animation
+  Scene 页面的当前状态信息
+  Transition 定义了界面直接切换的动画信息 默认AutoTransition
+      addTransition()
+  TransitionManager Scene之间切换的控制器
+
+  android:fromScene和android:toScene可以同时给出，也可以只给出后者，不允许只给出前者
+
+  同时给出时，表示从一个Scene切换到另一个Scene，即一个布局切换到另一个布局
+
+  只给出android:toScene时，表示从其他Scene切换到某一个Scene，即从其他布局切换到某一个布局
+

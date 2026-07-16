@@ -1,0 +1,12 @@
+Google的Java编码规范  Oracle的Java编码规范
+Java 编码规范
+    源代码文件的定义
+    源代码文件的结构
+    遵循的格式
+    命名约定
+    Javadoc
+Android命名规范
+    布局文件的命名
+    资源文件的命名
+    类的命名
+CheckStyle的使用

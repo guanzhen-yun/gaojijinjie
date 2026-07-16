@@ -1,0 +1,13 @@
+Product
+Builder
+ConcreteBuilder
+Director
+
+
+InnerBuilder插件  generate -> Builder
+
+AlertDialog
+
+Android-Universal-Image-Loader
+
+OkHttp

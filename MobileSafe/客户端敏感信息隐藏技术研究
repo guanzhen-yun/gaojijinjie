@@ -1,0 +1,12 @@
+使用开源库SQLCipher对数据库进行加密    使用Facebook的Conceal对磁盘上大文件的加密    加密后的秘钥如何在客户端安全的存放？
+
+常见的敏感信息隐藏策略主要有：
+   敏感信息嵌套在strings.xml中     可以使用APKTool等工具进行反编译获取到
+   敏感信息隐藏在Java源代码中   通过dex2jar等工具对classes.dex文件进行反编译 可以得到classes-dex2jar.jar  这是使用JD-GUI可以查看反编译后的源码
+   敏感信息隐藏在BuildConfig中  对生产的APK进行反编译后，查看BuildConfig.class文件，可以直接看到API Key的值
+   使用DexGuard   对代码、资源、字符串、AndroidManifest.xml等进行全面的加密和混淆
+   对敏感信息进行伪装或者加密     使用Base64对字符串进行编码，然后将编码后的字符串和另外一串密钥进行异或操作，从而得到伪装后的字符串
+   敏感信息隐藏在原生函数库中(.so文件)   通过jni封装对敏感信息的获取接口   敏感信息在C/C++层的存放可以重复Java层的伪装和加密方式  另外可以在C/C++层通过花指令的方式来使得反汇编.so文件的时候出错
+   对APK进行加固处理
+
+

@@ -1,0 +1,7 @@
+java_library(
+  name = 'collect',
+  srcs = glob(['*.java]),
+  deps = [
+    '//java/com/facebook/base:base',
+  ],
+)

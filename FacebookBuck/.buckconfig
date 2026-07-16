@@ -1,0 +1,7 @@
+[alias]
+  antennapod = '//:antennapod'
+[cache]
+  mode = dir
+  dir_max_size = 1GB
+[android]
+  target = Google Inc.:Google APIs:19

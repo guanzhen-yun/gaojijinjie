@@ -1,0 +1,51 @@
+不要做冗余的工作
+尽量避免次数过多的内存分配操作
+
+数据结构的选择
+
+SparseArray 可用于代替HashMap  核心实现是二分查找
+SparseBooleanArray 代替 HashMap<Integer, Boolean>
+SparseIntArray 代替 HashMap<Integer, Integer>
+SparseLongArray 代替 HashMap<Integer, Long>
+SparseArray<String> 代替 HashMap<Integer, String>
+
+SparseArray不是线程安全的
+SparseArray对插入的数据按照Key值的大小顺序插入
+对删除操作做了优化，并不会立即删除这个元素，而是通过设置标识位DELETED的方式，后面尝试重用
+
+
+Handler和内部类的正确用法
+  非静态内部类会持有外部类的一个隐式的引用
+
+正确地使用Context
+   Context的种类
+      Application   getApplicationContext()
+      Activity/Service   getBaseContext()
+      BroadcastReceiver   onReceive() 中的Context 不能调用registerReceiver() 以及 bindService()
+      ContentProvider 创建时系统会传入一个Context实例    可通过getContext()获取
+
+   显示Dialog   除Activity 其他(Application、Service、BroadcastReceiver、ContentProvider)都不可以
+   启动Activity  除Activity 其他(Application、Service、BroadcastReceiver、ContentProvider)都不建议 因为会在新的Task中创建Activity
+   实现Layout Inflater 除Activity 其他(Application、Service、BroadcastReceiver、ContentProvider)都不建议 因为会使用系统默认的主题。而不是应用中设置的主题
+   启动Service 都可以
+   绑定Service 除ContentProvider 都可以
+   发送Broadcast 都可以
+   注册Broadcast 除ContentProvider(在Android4.2及以上系统上，如果注册的BroadcastReceiver是null时是可以的，用来获取sticky广播的当前值) 都可以
+   加载资源Resource 都可以
+
+掌握Java的四种引用方式
+   强引用  如果一个对象具有强引用，那么垃圾回收器是不会对它进行回收操作的，当内存空间不足时，Java虚拟机将会抛出OutOutMemoryError错误，这时应用将会终止运行
+   软引用  一个对象如果只有软引用，那么当内存空间充足时，垃圾回收器不会对它进行回收操作，只有当内存空间不足时，这个对象才会被回收。可以用来实现内存敏感的高速缓存。
+   弱引用  只有弱引用指向的对象的生命周期更短，当垃圾回收器扫描到只具有弱引用的对象时，不论当前内存空间是否不足，都会对弱引用对象进行回收
+   虚引用  不会对所指向的对象生命周期产生任何影响，本质上只是一个标记左右，用来跟踪对象被垃圾回收的活动，虚引用必须和引用队列配合使用
+
+其他代码微优化
+   避免创建非必要的对象
+   对常量使用static final修饰    final类型的常量会进入静态dex文件的域初始化部分   类型常量的调用不会涉及类的初始化，而是直接调用字面量
+   避免内部的Getter/Setter
+   代码的重构 <<重构-改善既有代码的设计>>  <<代码整洁之道>>
+
+
+
+
+
